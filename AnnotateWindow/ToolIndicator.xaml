@@ -1,0 +1,38 @@
+<UserControl x:Class="AnnotateWindow.ToolIndicator"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Width="44" Height="44"
+             WindowChrome.IsHitTestVisibleInChrome="True"
+             MouseLeftButtonDown="OnMouseLeftButtonDown"
+             MouseLeftButtonUp="OnMouseLeftButtonUp"
+             MouseMove="OnMouseMove"
+             Background="Transparent">
+    <Grid x:Name="Root">
+        <!-- Color ring segments (drawn in code-behind via Path) -->
+        <Path x:Name="ColorRing" StrokeThickness="2.5" StrokeLineCap="Round"/>
+
+        <!-- Tool glyph (drawn in code-behind) -->
+        <Path x:Name="ToolGlyph" StrokeThickness="2" StrokeLineCap="Round" StrokeLineJoin="Round"
+              HorizontalAlignment="Center" VerticalAlignment="Center"/>
+
+        <!-- Background -->
+        <Rectangle x:Name="BgRect" Fill="#1F1F1F" RadiusX="10" RadiusY="10"
+                   HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                   Margin="0" Fill="{x:Null}">
+            <Rectangle.Fill>
+                <SolidColorBrush Color="#1E1E1E" Opacity="0.92"/>
+            </Rectangle.Fill>
+        </Rectangle>
+
+        <!-- Shadow -->
+        <Rectangle HorizontalAlignment="Stretch" VerticalAlignment="Stretch"
+                   Margin="0" RadiusX="10" RadiusY="10">
+            <Rectangle.Effect>
+                <DropShadowEffect Color="Black" BlurRadius="8" ShadowDepth="2" Opacity="0.4"/>
+            </Rectangle.Effect>
+            <Rectangle.Fill>
+                <SolidColorBrush Color="#1E1E1E" Opacity="0.0"/>
+            </Rectangle.Fill>
+        </Rectangle>
+    </Grid>
+</UserControl>
